@@ -22,7 +22,6 @@ const JobSeekerDashboard = () => {
 
   const navigate = useNavigate();
 
-  // filters state
   const [filters, setFilters] = useState({
     keyword: "",
     location: "",
@@ -32,14 +31,12 @@ const JobSeekerDashboard = () => {
     maxSalary: "",
   });
 
-  // sidebar collapse
   const [expandedSections, setExpandedSections] = useState({
     jobType: true,
     salary: true,
     category: true,
   });
 
-  // fetch jobs
   const fetchJobs = async (filterParams = {}) => {
     try {
       setLoading(true);
@@ -73,7 +70,6 @@ const JobSeekerDashboard = () => {
     }
   };
 
-  // debounce filter
   useEffect(() => {
     const timeOutId = setTimeout(() => {
       const apiFilters = {
@@ -125,7 +121,6 @@ const JobSeekerDashboard = () => {
     });
   };
 
-  // mobile filter UI
   const mobileFiltersOverlay = () => (
     <div
       className={`fixed inset-0 z-50 lg:hidden ${
@@ -187,10 +182,7 @@ const JobSeekerDashboard = () => {
     }
   };
 
-  // loading fix
-  if (loading) {
-    return <LoadingSpinner />;
-  }
+  // ❌ REMOVE FULL PAGE RETURN LOADER
 
   return (
     <div className="bg-linear-to-r from-blue-50 via-white to-purple-50">
@@ -198,16 +190,23 @@ const JobSeekerDashboard = () => {
 
       <div className="min-h-screen mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 lg:py-8">
-          {/* search */}
+
           <SearchHeader
             filters={filters}
             handleFiltersChange={handleFiltersChange}
           />
 
+          {/* ✅ LOADER ONLY HERE */}
+          {loading && (
+            <div className="flex justify-center py-6">
+              <LoadingSpinner />
+            </div>
+          )}
+
           <div className="flex gap-6 lg:gap-8">
             {/* sidebar */}
             <div className="hidden lg:block w-80 shrink-0">
-              <div className="bg-white/80 backdrop-blur-xl rounded-lg shadow-lg  border border-gray-300 p-6 sticky top-20">
+              <div className="bg-white/80 backdrop-blur-xl rounded-lg shadow-lg border border-gray-300 p-6 sticky top-20">
                 <h3 className="font-bold text-gray-900 text-xl mb-6">
                   Filter Jobs
                 </h3>
@@ -264,7 +263,6 @@ const JobSeekerDashboard = () => {
                 </div>
               </div>
 
-              {/* no jobs */}
               {jobs.length === 0 ? (
                 <div className="text-center py-16 bg-white rounded-2xl">
                   <Search className="w-16 h-16 mx-auto text-gray-400" />
@@ -304,7 +302,6 @@ const JobSeekerDashboard = () => {
           </div>
         </div>
 
-        {/* mobile filters */}
         {mobileFiltersOverlay()}
       </div>
     </div>
